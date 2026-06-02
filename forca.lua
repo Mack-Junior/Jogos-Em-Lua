@@ -4,12 +4,13 @@ for i = 1, #palavra do
     descobertas[i] = false
 end
 for tentativas = #palavra + 5, 0, -1 do
+    print("Tentativas restantes:", tentativas)
     for i = 1, #palavra do
         local letra = palavra:sub(i, i)
         if descobertas[i] then
-            io.write(letra)
+            io.write(letra, " ")
         else
-            io.write("_")
+            io.write("_ ")
         end
     end
     print("\nDigite uma letra")
@@ -20,7 +21,6 @@ for tentativas = #palavra + 5, 0, -1 do
             descobertas[i] = true
         end
     end
-    print("Tentativas restantes:", tentativas)
     local ganhou = true
     for i = 1, #descobertas do
         if not descobertas[i] then
@@ -30,6 +30,7 @@ for tentativas = #palavra + 5, 0, -1 do
     end
     if ganhou then
         print("VOCÊ GANHOUUU")
+        print("A palavra era: ", palavra)
         break
     end
 end
